@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-primary: #3B0003;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #5A1112;
+  --color-light-on-primary-container: #DF7670;
+  --color-light-secondary: #1B1C18;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E5E2E1;
+  --color-light-on-secondary-container: #656464;
+  --color-light-background: #FBF9F3;
+  --color-light-on-background: #1B1C18;
+  --color-light-surface: #FBF9F3;
+  --color-light-surface-dim: #DCDAD4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F3ED;
+  --color-light-surface-container: #F0EEE8;
+  --color-light-surface-container-high: #EAE8E2;
+  --color-light-surface-container-highest: #E4E2DD;
+  --color-light-on-surface: #1B1C18;
+  --color-light-surface-variant: #F8DCDA;
+  --color-light-on-surface-variant: #554241;
+  --color-light-outline: #887270;
+  --color-light-outline-variant: #DBC0BE;
+  --color-light-inverse-surface: #131410;
+  --color-light-inverse-on-surface: #F3F1EB;
+  --color-light-inverse-primary: #FFB3AE;
+  --color-light-scrim: #000000;
+
+  --font-display: "Anton", sans-serif;
+  --font-headline: "Anton", sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-label: "Space Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-light-primary-container);
+    color: var(--color-light-on-primary);
+  }
+}
+
+/* Kinetic campaign entrance animations */
+@keyframes heroTypeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scaleY(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes floatPhotoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.anim-hero-type {
+  animation: heroTypeRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-photo-1 {
+  animation: floatPhotoIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.anim-photo-2 {
+  animation: floatPhotoIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.anim-photo-3 {
+  animation: floatPhotoIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.hero-masthead-text {
+  font-size: clamp(4.5rem, 15.5vw, 14rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+.editorial-band-text {
+  font-size: clamp(4.5rem, 16vw, 15rem);
+  line-height: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-hero-type,
+  .anim-photo-1,
+  .anim-photo-2,
+  .anim-photo-3,
+  .marquee-track {
+    animation: none !important;
+  }
+}
